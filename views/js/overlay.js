@@ -28,7 +28,7 @@ function flip() {
 	});
 
 	tl.add(container, {
-		translateZ: [0, -60, 0],
+		translateZ: [0, -90, 0],
 
 		duration: 1000,
 		ease: easings.eases.linear,
