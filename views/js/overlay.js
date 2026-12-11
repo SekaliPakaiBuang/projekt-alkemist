@@ -43,13 +43,12 @@ function flip() {
 }
 
 function clock() {
-	const now = new Date();
+	const now = Temporal.Now.zonedDateTimeISO();
+	clockTime.textContent = now.toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+	clockTz.textContent = `UTC${now.offset}`;
 
-	clockTime.textContent = now.toLocaleTimeString('en-GB', { hour12: false });
-	clockTz.textContent = `UTC${now.getTimezoneOffset() > 0 ? '-' : '+'}${Math.abs(now.getTimezoneOffset() / 60)}`;
-
-	calendarDate.textContent = now.toLocaleDateString('en-CA');
-	calendarDay.textContent = now.toLocaleDateString('en-GB', { weekday: 'long' });
+	calendarDate.textContent = now.toLocaleString('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
+	calendarDay.textContent = now.toLocaleString('en-GB', { weekday: 'long' });
 }
 
 async function youtubeData() {
